@@ -1,0 +1,20 @@
+{
+  "name": "@malakoni/server-system",
+  "version": "1.0.0",
+  "description": "Local system info MCP Server - detects installed software",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "systeminformation": "^5.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}

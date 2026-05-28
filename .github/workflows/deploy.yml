@@ -1,0 +1,21 @@
+# Workflow: Deploy to Dokploy
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Deploy to Dokploy
+        run: |
+          curl -X POST "https://dokploy.satudata.xyz/api/deployments/trigger" \
+            -H "Authorization: Bearer ${{ secrets.DOKPLOY_TOKEN }}" \
+            -H "Content-Type: application/json" \
+            -d '{"branch": "main", "commitSha": "${{ github.sha }}"}'
